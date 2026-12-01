@@ -21,8 +21,47 @@ let savedFilterBtn = document.querySelector(".saved-filter-btn");
 let jobListContainer = document.getElementById("job-list-container");
 let loadMoreBtn = document.getElementById("load-more-btn");
 
-console.log(jobListContainer, searchButton, filterPills.length);
 
 function RenderJobListings() {
-    
-};
+    jobListContainer.innerHTML = "";
+    // creating the loop
+    for (i =0 ; i < allJobs.length; i++) {
+        const job = allJobs[i];
+
+        //creating the jobcard container
+        const card = document.createElement("div");
+        card.className = "job-card";
+
+        //creating the jobcard content
+        card.innerHTML = 
+                '<div class="job-left">' +
+                    '<div class="company-avatar avatar-' + job.id + '">' + job.initial + '</div>' +
+                    '<div class="job-info">' +
+                        '<h3 class="job-role">' + job.title + '</h3>' +
+                        '<p class=job-company>' + job.company + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="job-details">' +
+                    '<div class="detail-group">' +
+                        '<span class="detail-label">LOCATION</span>' +
+                        '<span class="detail-value">' + job.Location + '</span>' +
+                    '</div>' +
+                    '<div class ="deatil-group">' +
+                        '<span class="detail-label">PAY</span>' +
+                        '<span class="detail-value">' + job.salary + '</span>' +
+                    '</div>' +
+                    '<div class=detail-group>' +
+                        '<span class="detail-label">CATEGORY</span>' +
+                        '<span class="schedule-tag">' + job.category + '</span>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="job-actions">' +
+                    '<button type="button" class="heart-btn" aria-label="Save job">♡</button>' +
+                    '<a href="job-detail.html?id=' + job.id + '" class="view-role-btn">View role</a>' +
+                '</div>';
+
+        jobListContainer.appendChild(card);
+    }
+}
+
+RenderJobListings();
