@@ -3,11 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JOB PORTAL</title>
-    <link rel="stylesheet" href="style.css">
+    <title>JOBPORTAL | Find work that fits</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
-    <script src="script.js"></script>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">Jp</span>
+      <span>JobPortal</span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link active" href="#jobs">Find a job</a>
+      <a class="nav-link" href="#companies">Companies</a>
+      <a class="nav-link" href="#salaries">Salaries</a>
+      <a class="nav-link" href="#profile">profile</a>
+    </nav>
+    <div class="top-actions">
+      <button class="employer-button" id="post-job-button" type="button">For Recruiters <span aria-hidden="true">↗</span></button>
+      <button class="account-button" id="account-button" type="button">Sign in</button>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>MADE FOR YOUR NEXT CHAPTER</span>
+      </div>
+      <div class="hero-title-container">
+          <h1 class="hero-title">Work that fits <br>between <em>everything.</em></h1>
+      </div>
+      <div class="hero-description-container">
+          <p class="hero-description">Good work, without putting the rest of your life on hold. Find flexible roles from employers who get student schedules.</p>
+      </div>
+    </div>
+
+    <div class="hero-aside">
+      <div class="hero-image-container">
+        <img src="hero-image.png" alt="Student working flexibly" class="hero-image">
+      </div>
+    </div>
+  </section>
+  <!-- Search Bar Section -->
+  <div class="search-bar-container">
+    <div class="job-search-bar">
+      <div class="search-field">
+        <label for="job-search" class="search-icon" aria-hidden="true">🔍</label>
+        <input type="text" id="job-search" placeholder="Job title, skill, or company" autocomplete="off">
+      </div>
+      <button type="button" id="search-btn" class="search-submit-btn">
+        Search roles <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+  <!-- job listings section -->
+  <section class="listings-section">
+      <div class="listings-title-row">
+        <h2 class="listings-title">Open opportunities <span class="listings-count">05</span></h2>
+        <label class="sort-control">Sort by
+          <select id="sort-select" aria-label="Sort jobs">
+            <option value="recommended">Recommended</option>
+            <option value="pay">Pay: highest first</option>
+            <option value="newest">Recently added</option>
+          </select>
+        </label>
+      </div>
+    <!-- Filter Category Pills & Save Filter -->
+      <div class="filter-bar">
+        <div class="filter-pills-class">
+          <button type="button" class="filter-pill active">All roles <span class="pill-count">08</span></button>
+          <button type="button" class="filter-pill">Part-time</button>
+          <button type="button" class="filter-pill">Internships</button>
+          <button type="button" class="filter-pill">On campus</button>
+        </div>
+        <button type="button" class="saved-filter-btn">
+          ♥ Saved
+        </button>
+      </div>
+      <!-- JavaScript will inject the job cards inside here -->
+      <div id="job-list-container" class="job-list"></div>
+
+      <!-- Load More / View All Button -->
+      <div class="listings-footer-actions">
+        <button type="button" id="load-more-btn" class="load-more-btn">More jobs</button>
+      </div>
+  </section>
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      
+      <!-- Left: Brand -->
+      <div class="footer-brand">
+        <span class="footer-brand-mark" aria-hidden="true">Jp</span>
+        <span class="footer-brand-name">JobPortal</span>
+      </div>
+
+      <!-- Center: Tagline -->
+      <div class="footer-tagline">
+        Built for the work you want, and the life you have.
+      </div>
+
+      <!-- Right: Copyright -->
+      <div class="footer-copyright">
+        © 2026 JobPortal
+      </div>
+
+    </div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
