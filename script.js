@@ -1,9 +1,9 @@
 // sample data hoi
 const allJobs = [
-    { id: 1, title: "software engineer", company: "TechHub", Location: "Mumbai", salary: "₹70,000/month", category : "Full-time", salaryvalue: 70000, initial: "S", colorbg: "white", colortext: "#d9534f", dateadded: 1 },
-    { id: 2, title: "web developer", company: "Amazon", Location: "Kolkata", salary: "₹40,000/month", category: "Full-time", salaryvalue: 40000, initial: "W", colorbg: "white", colortext: "#0288d1", dateadded: 3 },
+    { id: 1, title: "software engineer", company: "TechHub", Location: "Mumbai", salary: "₹70,000/month", category : "Fulltime", salaryvalue: 70000, initial: "S", colorbg: "white", colortext: "#d9534f", dateadded: 1 },
+    { id: 2, title: "web developer", company: "Amazon", Location: "Kolkata", salary: "₹40,000/month", category: "Fulltime", salaryvalue: 40000, initial: "W", colorbg: "white", colortext: "#0288d1", dateadded: 3 },
     { id: 3, title: "ui/ux design intern", company: "Flipkart", Location: "Remote", salary: "₹25,000/month", category: "Internship", salaryvalue: 25000, initial: "U", colorbg: "white", colortext: "#d604e1", dateadded: 4},
-    { id: 4, title: "data analyst", company: "Google", Location: "Bangalore", salary: "₹50,000/month", category: "Full-time", salaryvalue: 50000, initial: "D", colorbg: "white", colortext: "#19f309", dateadded: 5}
+    { id: 4, title: "data analyst", company: "Google", Location: "Bangalore", salary: "₹50,000/month", category: "Fulltime", salaryvalue: 50000, initial: "D", colorbg: "white", colortext: "#19f309", dateadded: 5}
 ];
 
 // website ar current state and additional lets
