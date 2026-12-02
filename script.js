@@ -98,7 +98,7 @@ function RenderJobListings() {
                 '</div>' +
                 '<div class="job-actions">' +
                     '<button type="button" class="heart-btn" aria-label="Save job">♡</button>' +
-                    '<a href="job-detail.html?id=' + job.id + '" class="view-role-btn">View role</a>' +
+                    '<a href="job-detail.html" id=' + job.id + '" class="view-role-btn">View role</a>' +
                 '</div>';
 
         jobListContainer.appendChild(card);
