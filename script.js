@@ -7,7 +7,7 @@ const allJobs = [
 
 // website ar current state (what the user has selected)
 let currentCategory = "all roles";
-let currentsort = "recommended";
+let currentsort = "newest";
 let displayedCount = 5;
 let searchquery = "";
 
@@ -21,8 +21,6 @@ let pillCount= document.querySelector(".pill-count");
 let savedFilterBtn = document.querySelector(".saved-filter-btn");
 let jobListContainer = document.getElementById("job-list-container");
 let loadMoreBtn = document.getElementById("load-more-btn");
-
-
 
 
 // category filter js
@@ -49,11 +47,53 @@ for(let i = 0; i<filterPills.length; i++) {
     });
 }
 
+sortSelect.addEventListener("change", function() {
+    currentsort = sortSelect.value;
+    RenderJobListings();
+});
+
+searchButton.addEventListener("click", function() {
+    searchquery = jobSearchInput.value.trim().toLowerCase();
+    RenderJobListings();
+});
+
+jobSearchInput.addEventListener("keydown", function(event) {
+    if(event.key === "Enter") {
+        searchButton.click();
+    }
+});
+
+jobSearchInput.addEventListener("input", function() {
+    if (jobSearchInput.value.trim() === "") {
+        searchquery = "";
+        RenderJobListings();
+    } 
+});
+
 function RenderJobListings() {
     jobListContainer.innerHTML = "";
+
+    let sortedJobs = allJobs.slice(); // Create a copy of the allJobs array for sorting
+    if( currentsort === "newest") {
+        sortedJobs.sort( function(a,b) {
+            return b.dateadded - a.dateadded;
+        })
+    }
+
+    if( currentsort === "pay") {
+        sortedJobs.sort( function(a,b) {
+            return b.salaryvalue - a.salaryvalue;
+        })
+    }
+
+    if( currentsort === "title") {
+        sortedJobs.sort( function(a,b) {
+            return a.title.localeCompare(b.title);
+        })
+    }
     // creating the loop
-    for (let i = 0 ; i < allJobs.length; i++) {
-        const job = allJobs[i];
+    for (let i = 0 ; i < sortedJobs.length; i++) {
+        const job = sortedJobs[i];
 
         //checking the current category filter 
         const jobCategory = job.category.toLowerCase();
@@ -61,6 +101,14 @@ function RenderJobListings() {
             continue;
         }
 
+        //checking the search query
+        const title = job.title.toLowerCase();
+        const companyName = job.company.toLocaleLowerCase();
+        const location = job.Location.toLowerCase();
+
+        if (searchquery !== "" && title.includes(searchquery) === false && companyName.includes(searchquery) === false && location.includes(searchquery) === false){
+            continue;
+        }
 
         //creating the jobcard container
         const card = document.createElement("div");
