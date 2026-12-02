@@ -1,15 +1,18 @@
 // sample data hoi
 const allJobs = [
-    { id: 1, title: "software engineer", company: "TechHub", Location: "Mumbai", salary: "₹70,000/month", category : "fulltime", salaryvalue: 70000, initial: "S", colorbg: "white", colortext: "#d9534f", dateadded: 1 },
-    { id: 2, title: "web developer", company: "Amazon", Location: "Kolkata", salary: "₹40,000/month", category: "fulltime", salaryvalue: 40000, initial: "W", colorbg: "white", colortext: "#0288d1", dateadded: 3 },
+    { id: 1, title: "software engineer", company: "TechHub", Location: "Mumbai", salary: "₹70,000/month", category : "Full-time", salaryvalue: 70000, initial: "S", colorbg: "white", colortext: "#d9534f", dateadded: 1 },
+    { id: 2, title: "web developer", company: "Amazon", Location: "Kolkata", salary: "₹40,000/month", category: "Full-time", salaryvalue: 40000, initial: "W", colorbg: "white", colortext: "#0288d1", dateadded: 3 },
     { id: 3, title: "ui/ux design intern", company: "Flipkart", Location: "Remote", salary: "₹25,000/month", category: "Internship", salaryvalue: 25000, initial: "U", colorbg: "white", colortext: "#d604e1", dateadded: 4},
+    { id: 4, title: "data analyst", company: "Google", Location: "Bangalore", salary: "₹50,000/month", category: "Full-time", salaryvalue: 50000, initial: "D", colorbg: "white", colortext: "#19f309", dateadded: 5}
 ];
 
-// website ar current state (what the user has selected)
+// website ar current state and additional lets
 let currentCategory = "all roles";
 let currentsort = "newest";
 let displayedCount = 5;
 let searchquery = "";
+let savedJobIds = [];
+let showSavedOnly = false;
 
 // Dom load
 let jobSearchInput = document.getElementById("job-search");
@@ -46,12 +49,12 @@ for(let i = 0; i<filterPills.length; i++) {
         RenderJobListings();
     });
 }
-
+//sort select js
 sortSelect.addEventListener("change", function() {
     currentsort = sortSelect.value;
     RenderJobListings();
 });
-
+// search button js
 searchButton.addEventListener("click", function() {
     searchquery = jobSearchInput.value.trim().toLowerCase();
     RenderJobListings();
@@ -68,6 +71,13 @@ jobSearchInput.addEventListener("input", function() {
         searchquery = "";
         RenderJobListings();
     } 
+});
+
+// saved filter button js
+savedFilterBtn.addEventListener("click", function() {
+    showSavedOnly = !showSavedOnly;
+    savedFilterBtn.classList.toggle("active", showSavedOnly);
+    RenderJobListings();
 });
 
 function RenderJobListings() {
@@ -109,10 +119,18 @@ function RenderJobListings() {
         if (searchquery !== "" && title.includes(searchquery) === false && companyName.includes(searchquery) === false && location.includes(searchquery) === false){
             continue;
         }
+        // checking the saved filter
+        if (showSavedOnly && savedJobIds.includes(job.id) === false) {
+            continue;
+        }
 
         //creating the jobcard container
         const card = document.createElement("div");
         card.className = "job-card";
+        // checking if the job is saved
+        const isSaved = savedJobIds.includes(job.id);
+        const hearticon = isSaved ? "♥" : "♡";
+        const savedClass = isSaved ? " saved" : "";
 
         //creating the jobcard content
         card.innerHTML = 
@@ -138,9 +156,20 @@ function RenderJobListings() {
                     '</div>' +
                 '</div>' +
                 '<div class="job-actions">' +
-                    '<button type="button" class="heart-btn" aria-label="Save job">♡</button>' +
+                    '<button type="button" class="heart-btn' + savedClass + '" aria-label="Save job">' + hearticon + '</button>' +
                     '<a href="job-detail.html" id=' + job.id + '" class="view-role-btn">View role</a>' +
                 '</div>';
+        
+        const heartBtn = card.querySelector(".heart-btn");
+        heartBtn.addEventListener("click", function() {
+            const index = savedJobIds.indexOf(job.id);
+            if (index < 0) {
+                savedJobIds.push(job.id); // add to saved
+            } else {
+                savedJobIds.splice(index, 1);  //remove from saved
+            }
+            RenderJobListings();
+        });
 
         jobListContainer.appendChild(card);
     }
