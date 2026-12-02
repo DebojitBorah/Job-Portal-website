@@ -224,8 +224,6 @@ a {
     height: 100%;
     object-fit: cover;
 }
-
-/* --- SEARCH BAR COMPONENT --- */
 /* --- SEARCH BAR --- */
 .search-bar-container {
     max-width: 1300px;
@@ -414,9 +412,7 @@ a {
     color: var(--green);
 }
 
-/* ==========================================
-   JOB LIST & CARD LAYOUT
-   ========================================== */
+/* ---JOB LIST & CARD LAYOUT---*/
 .job-list {
     display: flex;
     flex-direction: column;
@@ -434,9 +430,7 @@ a {
     border-radius: 12px;
 }
 
-/* ==========================================
-   LEFT SIDE: AVATAR, TITLE & COMPANY
-   ========================================== */
+/*---LEFT SIDE: AVATAR, TITLE & COMPANY ---*/
 .job-left {
     display: flex;
     align-items: center;
@@ -456,7 +450,7 @@ a {
     color: #111827;
 }
 
-/* Individual avatar colors (matches avatar-1, avatar-2 in JS) */
+/*--- Individual avatar colors (matches avatar-1, avatar-2 in JS)--- */
 .avatar-1 {
     background-color: #fce8e6;
     color: #d9534f;
@@ -480,9 +474,7 @@ a {
     color: #6b7280;
 }
 
-/* ==========================================
-   MIDDLE: LOCATION, PAY & SCHEDULE
-   ========================================== */
+/* ---MIDDLE: LOCATION, PAY & SCHEDULE ---*/
 .job-details {
     display: flex;
     gap: 32px;
@@ -517,7 +509,7 @@ a {
     background-color: #f3f4f6;
     color: #374151;
 }
-/* RIGHT SIDE: HEART BUTTON & VIEW ROLE LINK*/
+/* ---RIGHT SIDE: HEART BUTTON & VIEW ROLE LINK---*/
 .job-actions {
     display: flex;
     align-items: center;
