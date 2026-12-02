@@ -389,12 +389,6 @@ a {
     font-weight: 600;
 }
 
-.pill-count {
-    font-size: 12px;
-    margin-left: 4px;
-    color: var(--muted);
-}
-
 .saved-filter-btn {
     background: transparent;
     border: 1px solid var(--line);

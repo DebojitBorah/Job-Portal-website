@@ -23,14 +23,7 @@ let jobListContainer = document.getElementById("job-list-container");
 let loadMoreBtn = document.getElementById("load-more-btn");
 
 
-// Update the "All roles" pill count to match total jobs in allJobs
-if (pillCount) {
-    if (allJobs.length < 10) {
-        pillCount.textContent = "0" + allJobs.length;
-    } else {
-        pillCount.textContent = allJobs.length;
-    }
-}
+
 
 // category filter js
 for(let i = 0; i<filterPills.length; i++) {
@@ -102,6 +95,16 @@ function RenderJobListings() {
                 '</div>';
 
         jobListContainer.appendChild(card);
+    }
+    // Count how many cards were rendered
+    const renderedCardsCount = jobListContainer.children.length;
+
+    if (listingCount) {
+        if (renderedCardsCount < 10) {
+            listingCount.textContent = "0" + renderedCardsCount;
+        } else {
+            listingCount.textContent = renderedCardsCount;
+        }
     }
 }
 
