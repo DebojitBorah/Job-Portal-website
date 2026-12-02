@@ -429,6 +429,8 @@ a {
     display: flex;
     align-items: center;
     gap: 14px;
+    width: 280px;
+    flex-shrink: 0;
 }
 
 .company-avatar {
@@ -470,16 +472,18 @@ a {
 
 /* ---MIDDLE: LOCATION, PAY & SCHEDULE ---*/
 .job-details {
-    display: flex;
-    gap: 32px;
+    display: grid;
+    grid-template-columns: 110px 140px 110px; /* Fixed column widths for Location, Pay, Category */
+    gap: 24px;
+    align-items: center;
 }
-
 .detail-group {
     display: flex;
     flex-direction: column;
+    align-items: center; /* Centers both the label and the pill/value horizontally */
+    text-align: center;  /* Centers text inside */
     gap: 4px;
 }
-
 .detail-label {
     font-size: 11px;
     font-weight: 600;
@@ -494,6 +498,7 @@ a {
 
 /* Schedule Tag */
 .schedule-tag {
+    width: fit-content;
     display: inline-block;
     padding: 4px 10px;
     border-radius: 999px;
