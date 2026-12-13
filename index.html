@@ -110,6 +110,68 @@
 
     </div>
   </footer>
+  <div id="job-modal-overlay" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <button type="button" id="close-modal-btn" class="modal-close">×</button>
+      <div class="modal-header">
+        <div id="modal-avatar" class="company-avatar">S</div>
+        <div>
+          <p id="modal-company" class="modal-company">Company</p>
+          <h2 id="modal-title" class="modal-title">Job Title</h2>
+        </div>
+      </div>
+      <!-- STEP 1: Role Details -->
+      <div id="modal-details-view">
+        <p id="modal-description" class="modal-description"></p>
+
+        <h4 class="modal-subtitle">What we're looking for</h4>
+        <ul id="modal-requirements" class="modal-requirements"></ul>
+
+        <div class="modal-tags">
+          <span id="modal-location" class="modal-tag"></span>
+          <span id="modal-salary" class="modal-tag"></span>
+          <span id="modal-category" class="modal-tag"></span>
+        </div>
+        <button type="button" id="modal-apply-btn" class="modal-primary-btn">Apply Now</button>
+      </div>
+
+      <!-- STEP 2: Application Form -->
+      <form id="job-apply-form" hidden>
+        <div class="form-group">
+          <label for="applicant-name">Full Name</label>
+          <input type="text" id="applicant-name" required placeholder="e.g. Your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-email">College / Personal Email</label>
+          <input type="email" id="applicant-email" required placeholder="e.g. name@college.edu">
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-cv">Upload CV / Resume (PDF)</label>
+          <input type="file" id="applicant-cv" accept=".pdf" required>
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-note">Short Note (Optional)</label>
+          <textarea id="applicant-note" rows="3" placeholder="Briefly share why you're a good fit..."></textarea>
+        </div>
+
+        <div class="modal-form-actions">
+          <button type="button" id="modal-back-btn" class="modal-secondary-btn">← Back</button>
+          <button type="submit" class="modal-primary-btn">Submit Application</button>
+        </div>
+      </form>
+      
+      <!-- STEP 3: Success Message -->
+      <div id="modal-success-view" class="modal-success" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Application Submitted!</h3>
+        <p id="modal-success-text">Your application and CV have been sent.</p>
+        <button type="button" id="modal-done-btn" class="modal-primary-btn">Back to listings</button>
+      </div>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

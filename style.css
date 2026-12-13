@@ -525,19 +525,27 @@ a {
     font-size: 18px;
     cursor: pointer;
 }
+.saved-filter-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--paper);
+}
 .view-role-btn {
     padding: 10px 18px;
     background-color: var(--green);
     color: var(--paper);
-    text-decoration: none;
-    border-radius: 999px;              
+    border: none;
+    font-family: inherit;
+    border-radius: 999px;
     font-size: 14px;
     font-weight: 500;
+    cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-.view-role-btn:hover {
-    background-color: var(--green-dark);
+.view-role-btn.applied {
+    background-color: var(--line);
+    color: var(--ink);
 }
 /* --- FOOTER ACTIONS --- */
 .listings-footer-actions {
@@ -561,6 +569,234 @@ a {
 .load-more-btn:hover {
     border-color: var(--green);
     color: var(--green);
+}
+
+/* --- empty messages --- */
+.empty-message {
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--muted);
+}
+
+.empty-message h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.empty-message p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* --- JOB DETAIL & APPLICATION MODAL --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(32, 40, 33, 0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-overlay[hidden],
+#modal-details-view[hidden],
+#job-apply-form[hidden],
+#modal-success-view[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    padding: 32px;
+    box-shadow: 0 20px 45px rgba(32, 40, 33, 0.14);
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #f6f7f2;
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.modal-company {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 2px;
+}
+
+.modal-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+    text-transform: capitalize;
+    margin: 0;
+}
+
+.modal-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3a423d;
+    margin-bottom: 16px;
+}
+
+.modal-subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 0 0 8px;
+}
+
+.modal-requirements {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3a423d;
+}
+
+.modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.modal-tag {
+    background: #f6f7f2;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--green);
+}
+
+.modal-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.modal-primary-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--green);
+    color: var(--paper);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.modal-primary-btn:hover:not(:disabled) {
+    background-color: var(--green-dark);
+}
+
+.modal-primary-btn:disabled {
+    background-color: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.modal-secondary-btn {
+    padding: 13px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.modal-success {
+    text-align: center;
+    padding: 16px 0 4px;
+}
+
+.success-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e6ede8;
+    color: var(--green);
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+}
+
+.modal-success h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.modal-success p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--muted);
 }
 /* --- FOOTER SECTION --- */
 .site-footer {
