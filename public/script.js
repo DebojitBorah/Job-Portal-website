@@ -29,7 +29,7 @@ const jobApplyForm = document.getElementById("job-apply-form");
 const modalSuccessView = document.getElementById("modal-success-view");
 const modalApplyBtn = document.getElementById("modal-apply-btn");
 const modalBackBtn = document.getElementById("modal-back-btn");
-const modalDoneBtn = document.getElementById("modal-done-btn")
+const modalDoneBtn = document.getElementById("modal-done-btn");
 
 
 // category filter js
@@ -99,19 +99,19 @@ function RenderJobListings() {
     if (currentsort === "newest") {
         sortedJobs.sort(function (a, b) {
             return b.dateadded - a.dateadded;
-        })
+        });
     }
 
     if (currentsort === "pay") {
         sortedJobs.sort(function (a, b) {
             return b.salaryvalue - a.salaryvalue;
-        })
+        });
     }
 
     if (currentsort === "title") {
         sortedJobs.sort(function (a, b) {
             return a.title.localeCompare(b.title);
-        })
+        });
     }
 
     let matchingJobsCount = 0; // matching jobs counter initialization
@@ -205,11 +205,11 @@ function RenderJobListings() {
         jobListContainer.appendChild(card);
     }
 
-    if(matchingJobsCount === 0) {
+    if (matchingJobsCount === 0) {
         const emptyMessage = document.createElement("div");
         emptyMessage.className = "empty-message";
 
-        if(showSavedOnly && savedJobIds.length === 0){
+        if (showSavedOnly && savedJobIds.length === 0) {
             emptyMessage.innerHTML = '<h3>You have no saved jobs</h3>' +
                                      '<p>Click the heart icon on a job to save it for later.</p>';
         } else {
@@ -270,6 +270,13 @@ function openJobModal(job) {
         modalApplyBtn.disabled = false;
     }
 
+    // Auto-fill logged-in student's name and email
+    const savedUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (savedUser) {
+        document.getElementById("applicant-name").value = savedUser.full_name;
+        document.getElementById("applicant-email").value = savedUser.email;
+    }
+
     // 4. Show Step 1 and unhide the overlay
     modalDetailsView.hidden = false;
     jobApplyForm.hidden = true;
@@ -289,9 +296,26 @@ modalBackBtn.addEventListener("click", function () {
     modalDetailsView.hidden = false;
 });
 
-// Submit Step 2 -> Step 3 (Confirmation)
-jobApplyForm.addEventListener("submit", function (event) {
+// Submit Step 2 -> Step 3 (Save to MySQL + uploads/ folder)
+jobApplyForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    const formData = new FormData();
+    formData.append("job_id", activeModalJob.id);
+    formData.append("applicant_name", document.getElementById("applicant-name").value);
+    formData.append("applicant_email", document.getElementById("applicant-email").value);
+    formData.append("cv", document.getElementById("applicant-cv").files[0]);
+    formData.append("note", document.getElementById("applicant-note").value);
+
+    const response = await fetch("/api/apply", {
+        method: "POST",
+        body: formData
+    });
+
+    if (!response.ok) {
+        alert("Failed to submit application.");
+        return;
+    }
 
     if (activeModalJob && !appliedJobIds.includes(activeModalJob.id)) {
         appliedJobIds.push(activeModalJob.id);
