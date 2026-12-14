@@ -77,6 +77,11 @@ if (!currentUser) {
 // 3. Recruiter Job Post Form (recruiter.html)
 const recruiterForm = document.getElementById('recruiter-job-form');
 if (recruiterForm) {
+  const companyInput = document.getElementById('company-name');
+  if (companyInput && currentUser && currentUser.role === 'recruiter') {
+    companyInput.value = currentUser.full_name;
+  }
+
   recruiterForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
@@ -98,21 +103,37 @@ if (recruiterForm) {
     if (response.ok) {
       alert('Job posted successfully!');
       recruiterForm.reset();
-      window.location.href = 'index.html';
+      window.location.href = 'recruiter-profile.html';
     }
   });
 }
 
-// 4. Sign Up Form (signup.html)
+// 4. Sign Up Form (signup.html) - switches Full Name label to Company Name for Recruiters
 const signupForm = document.getElementById('signup-form');
 if (signupForm) {
+  const roleSelect = document.getElementById('signup-role');
+  const nameInput = document.getElementById('signup-name');
+  const nameLabel = document.querySelector('label[for="signup-name"]');
+
+  if (roleSelect && nameLabel && nameInput) {
+    roleSelect.addEventListener('change', function () {
+      if (roleSelect.value === 'recruiter') {
+        nameLabel.textContent = 'Company Name';
+        nameInput.placeholder = 'e.g. Amazon or TechHub';
+      } else {
+        nameLabel.textContent = 'Full Name';
+        nameInput.placeholder = 'Enter your full name';
+      }
+    });
+  }
+
   signupForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const payload = {
-      full_name: document.getElementById('signup-name').value,
+      full_name: nameInput.value,
       email: document.getElementById('signup-email').value,
-      role: document.getElementById('signup-role').value,
+      role: roleSelect.value,
       password: document.getElementById('signup-password').value
     };
 
@@ -162,7 +183,7 @@ if (loginForm) {
     const next = params.get('next');
 
     if (data.role === 'recruiter') {
-      window.location.href = next || 'recruiter.html';
+      window.location.href = next || 'recruiter-profile.html';
     } else {
       window.location.href = 'profile.html';
     }
@@ -207,34 +228,92 @@ async function loadStudentProfile() {
   }
 }
 
-// 7. Populate Recruiter Profile Page (recruiter-profile.html)
+// 7. Populate Recruiter Profile Page + Working Edit Company Button (recruiter-profile.html)
 async function loadRecruiterProfile() {
   if (currentPage !== 'recruiter-profile.html' || !currentUser) return;
 
-  const initials = currentUser.full_name.slice(0, 2).toUpperCase();
-  const avatar = document.querySelector('.company-avatar-lg');
-  if (avatar) avatar.textContent = initials;
+  const extraKey = 'companyDetails_' + currentUser.id;
+  const savedExtras = JSON.parse(localStorage.getItem(extraKey)) || {
+    size: '50–200 employees',
+    website: currentUser.full_name.toLowerCase().replace(/\s+/g, '') + '.com',
+    bio: 'We hire flexible student interns and fresh graduates for modern engineering and product teams.'
+  };
 
-  const nameHeading = document.querySelector('.profile-name');
-  if (nameHeading) nameHeading.textContent = currentUser.full_name;
+  function renderCompanyHeaderAndInfo() {
+    const initials = currentUser.full_name.slice(0, 2).toUpperCase();
+    document.getElementById('recruiter-avatar').textContent = initials;
+    document.getElementById('recruiter-company-name').textContent = currentUser.full_name;
+    document.getElementById('recruiter-sub').textContent = 'Recruiter Account • ' + currentUser.email;
 
-  const subHeading = document.querySelector('.profile-sub');
-  if (subHeading) subHeading.textContent = 'Recruiter Account • ' + currentUser.email;
-
-  const response = await fetch('/api/recruiter-dashboard');
-  const data = await response.json();
-
-  // Update metrics numbers
-  const metricNumbers = document.querySelectorAll('.metric-number');
-  if (metricNumbers.length >= 2) {
-    metricNumbers[0].textContent = data.jobs.length < 10 ? '0' + data.jobs.length : data.jobs.length;
-    metricNumbers[1].textContent = data.applicants.length < 10 ? '0' + data.applicants.length : data.applicants.length;
+    document.getElementById('info-company-name').textContent = currentUser.full_name;
+    document.getElementById('info-work-email').textContent = currentUser.email;
+    document.getElementById('info-company-size').textContent = savedExtras.size;
+    document.getElementById('info-company-website').textContent = savedExtras.website;
+    document.getElementById('company-bio-text').textContent = savedExtras.bio;
   }
 
-  // Render posted jobs list
+  renderCompanyHeaderAndInfo();
+
+  // Wire up Edit Company Modal
+  const editBtn = document.getElementById('edit-company-btn');
+  const editModal = document.getElementById('edit-company-modal');
+  const closeEditBtn = document.getElementById('close-edit-company-btn');
+  const editForm = document.getElementById('edit-company-form');
+
+  if (editBtn && editModal && editForm) {
+    editBtn.addEventListener('click', function () {
+      document.getElementById('edit-company-name-input').value = currentUser.full_name;
+      document.getElementById('edit-company-size-input').value = savedExtras.size;
+      document.getElementById('edit-company-website-input').value = savedExtras.website;
+      document.getElementById('edit-company-bio-input').value = savedExtras.bio;
+      editModal.hidden = false;
+    });
+
+    closeEditBtn.addEventListener('click', function () {
+      editModal.hidden = true;
+    });
+
+    editModal.addEventListener('click', function (event) {
+      if (event.target === editModal) {
+        editModal.hidden = true;
+      }
+    });
+
+    editForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      const updatedName = document.getElementById('edit-company-name-input').value.trim();
+      savedExtras.size = document.getElementById('edit-company-size-input').value.trim() || '50–200 employees';
+      savedExtras.website = document.getElementById('edit-company-website-input').value.trim() || 'company.com';
+      savedExtras.bio = document.getElementById('edit-company-bio-input').value.trim();
+
+      await fetch('/api/users/' + currentUser.id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: updatedName })
+      });
+
+      currentUser.full_name = updatedName;
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      localStorage.setItem(extraKey, JSON.stringify(savedExtras));
+
+      editModal.hidden = true;
+      loadRecruiterProfile();
+    });
+  }
+
+  // Fetch ONLY jobs & applicants belonging to this company
+  const response = await fetch('/api/recruiter-dashboard?company=' + encodeURIComponent(currentUser.full_name));
+  const data = await response.json();
+
+  document.getElementById('metric-jobs').textContent = data.jobs.length < 10 ? '0' + data.jobs.length : data.jobs.length;
+  document.getElementById('metric-applicants').textContent = data.applicants.length < 10 ? '0' + data.applicants.length : data.applicants.length;
+
   const jobsList = document.getElementById('recruiter-jobs-list');
-  if (jobsList) {
-    jobsList.innerHTML = '';
+  jobsList.innerHTML = '';
+  if (data.jobs.length === 0) {
+    jobsList.innerHTML = '<p class="profile-bio">No jobs posted under ' + currentUser.full_name + ' yet. Click "+ Post a job" to create one!</p>';
+  } else {
     for (let i = 0; i < data.jobs.length; i++) {
       const job = data.jobs[i];
       const item = document.createElement('div');
@@ -242,22 +321,18 @@ async function loadRecruiterProfile() {
       item.innerHTML =
         '<div>' +
           '<h3 class="activity-title">' + job.title + '</h3>' +
-          '<p class="activity-meta">' + job.company + ' • ' + job.category + ' • ' + job.salary + '</p>' +
+          '<p class="activity-meta">' + job.location + ' • ' + job.category + ' • ' + job.salary + '</p>' +
         '</div>' +
         '<span class="status-badge status-applied">Active</span>';
       jobsList.appendChild(item);
     }
   }
 
-  // Render recent applicants with real PDF resume links
   const applicantsList = document.getElementById('recent-applicants-list');
-  if (applicantsList) {
-    applicantsList.innerHTML = '';
-    if (data.applicants.length === 0) {
-      applicantsList.innerHTML = '<p class="profile-bio">No student applications received yet.</p>';
-      return;
-    }
-
+  applicantsList.innerHTML = '';
+  if (data.applicants.length === 0) {
+    applicantsList.innerHTML = '<p class="profile-bio">No student applications received for ' + currentUser.full_name + ' yet.</p>';
+  } else {
     for (let i = 0; i < data.applicants.length; i++) {
       const app = data.applicants[i];
       const item = document.createElement('div');

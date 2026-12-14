@@ -28,10 +28,10 @@
     <!-- Top Company Header Card -->
     <section class="profile-card profile-header-card">
       <div class="profile-identity">
-        <div class="company-avatar-lg">TH</div>
+        <div class="company-avatar-lg" id="recruiter-avatar">CO</div>
         <div>
-          <h1 class="profile-name">TechHub Pvt. Ltd.</h1>
-          <p class="profile-sub">Software & IT Services • Mumbai, India</p>
+          <h1 class="profile-name" id="recruiter-company-name">Company Name</h1>
+          <p class="profile-sub" id="recruiter-sub">Recruiter Account</p>
         </div>
       </div>
       <div class="profile-header-actions">
@@ -43,15 +43,15 @@
     <!-- 3-Column Metrics Row -->
     <section class="metrics-grid">
       <div class="profile-card metric-card">
-        <span class="metric-number">03</span>
+        <span class="metric-number" id="metric-jobs">00</span>
         <span class="metric-label">Active job openings</span>
       </div>
       <div class="profile-card metric-card">
-        <span class="metric-number">24</span>
+        <span class="metric-number" id="metric-applicants">00</span>
         <span class="metric-label">Total applicants</span>
       </div>
       <div class="profile-card metric-card">
-        <span class="metric-number">06</span>
+        <span class="metric-number" id="metric-shortlisted">00</span>
         <span class="metric-label">Shortlisted candidates</span>
       </div>
     </section>
@@ -63,75 +63,72 @@
         <!-- Posted Job Openings -->
         <section class="profile-card">
           <h2 class="profile-section-title">Posted Job Openings</h2>
-          <div id="recruiter-jobs-list" class="activity-list">
-            <div class="activity-item">
-              <div>
-                <h3 class="activity-title">Software Engineer</h3>
-                <p class="activity-meta">Fulltime • ₹70,000/month • 14 applicants</p>
-              </div>
-              <span class="status-badge status-applied">Active</span>
-            </div>
-            <div class="activity-item">
-              <div>
-                <h3 class="activity-title">Frontend Web Intern</h3>
-                <p class="activity-meta">Internship • ₹18,000/month • 10 applicants</p>
-              </div>
-              <span class="status-badge status-applied">Active</span>
-            </div>
-          </div>
+          <div id="recruiter-jobs-list" class="activity-list"></div>
         </section>
 
         <!-- Recent Applicants -->
         <section class="profile-card">
           <h2 class="profile-section-title">Recent Applicants</h2>
-          <div id="recent-applicants-list" class="activity-list">
-            <div class="activity-item">
-              <div>
-                <h3 class="activity-title">Ankit Kumar</h3>
-                <p class="activity-meta">Applied for Software Engineer • B.Tech CS&IT</p>
-              </div>
-              <a href="#" class="btn-outline-sm">View resume</a>
-            </div>
-            <div class="activity-item">
-              <div>
-                <h3 class="activity-title">Priya Sharma</h3>
-                <p class="activity-meta">Applied for Frontend Web Intern • BCA 3rd Year</p>
-              </div>
-              <a href="#" class="btn-outline-sm">View resume</a>
-            </div>
-          </div>
+          <div id="recent-applicants-list" class="activity-list"></div>
         </section>
       </div>
 
-      <!-- Right Column: Company & Recruiter Info -->
+      <!-- Right Column: Company Info -->
       <aside class="profile-col-right">
         <section class="profile-card">
-          <h2 class="profile-section-title">Company & Recruiter Info</h2>
-          <p class="profile-bio">
-            We build modern cloud tools and love hiring flexible student interns and fresh graduates.
+          <h2 class="profile-section-title">Company Info</h2>
+          <p class="profile-bio" id="company-bio-text">
+            We hire flexible student interns and fresh graduates for modern engineering and product teams.
           </p>
           <div class="info-rows">
             <div class="info-row">
-              <span class="info-label">Recruiter</span>
-              <span class="info-value">Rohan Verma (HR Lead)</span>
+              <span class="info-label">Company</span>
+              <span class="info-value" id="info-company-name">—</span>
             </div>
             <div class="info-row">
               <span class="info-label">Work Email</span>
-              <span class="info-value">hiring@techhub.in</span>
+              <span class="info-value" id="info-work-email">—</span>
             </div>
             <div class="info-row">
               <span class="info-label">Company Size</span>
-              <span class="info-value">50–200 employees</span>
+              <span class="info-value" id="info-company-size">50–200 employees</span>
             </div>
             <div class="info-row">
               <span class="info-label">Website</span>
-              <span class="info-value">techhub.in</span>
+              <span class="info-value" id="info-company-website">—</span>
             </div>
           </div>
         </section>
       </aside>
     </div>
   </main>
+
+  <!-- Edit Company Modal -->
+  <div id="edit-company-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <button type="button" id="close-edit-company-btn" class="modal-close">×</button>
+      <h2 class="modal-title" style="margin-bottom: 16px;">Edit Company Details</h2>
+      <form id="edit-company-form">
+        <div class="form-group">
+          <label for="edit-company-name-input">Company Name</label>
+          <input type="text" id="edit-company-name-input" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-company-size-input">Company Size</label>
+          <input type="text" id="edit-company-size-input" placeholder="e.g. 50–200 employees">
+        </div>
+        <div class="form-group">
+          <label for="edit-company-website-input">Website</label>
+          <input type="text" id="edit-company-website-input" placeholder="e.g. company.com">
+        </div>
+        <div class="form-group">
+          <label for="edit-company-bio-input">About Company</label>
+          <textarea id="edit-company-bio-input" rows="3"></textarea>
+        </div>
+        <button type="submit" class="modal-primary-btn">Save Changes</button>
+      </form>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-content">

@@ -8,7 +8,6 @@ const fs = require('fs');
 const app = express();
 const PORT = 3000;
 
-// Automatically creates the uploads/ folder in root if it doesn't exist
 if (!fs.existsSync('uploads')) {
   fs.mkdirSync('uploads');
 }
@@ -26,7 +25,6 @@ const db = mysql.createPool({
   allowPublicKeyRetrieval: true
 });
 
-// Configure Multer for PDF resume uploads
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, 'uploads/');
@@ -157,6 +155,15 @@ app.post('/api/login', async function (req, res) {
   });
 });
 
+// UPDATE USER NAME (for Edit Company / Edit Profile)
+app.put('/api/users/:id', async function (req, res) {
+  const userId = req.params.id;
+  const fullName = req.body.full_name;
+
+  await db.query('UPDATE users SET full_name = ? WHERE id = ?', [fullName, userId]);
+  res.json({ message: 'Profile updated' });
+});
+
 // GET student's applied jobs from MySQL
 app.get('/api/my-applications', async function (req, res) {
   const email = req.query.email;
@@ -167,11 +174,16 @@ app.get('/api/my-applications', async function (req, res) {
   res.json(rows);
 });
 
-// GET recruiter dashboard data (posted jobs + recent applicants with CV links)
+// GET recruiter dashboard data filtered ONLY by this recruiter's company name
 app.get('/api/recruiter-dashboard', async function (req, res) {
-  const [jobs] = await db.query('SELECT * FROM jobs ORDER BY id DESC');
+  const company = req.query.company || '';
+  const [jobs] = await db.query(
+    'SELECT * FROM jobs WHERE LOWER(company) = LOWER(?) ORDER BY id DESC',
+    [company]
+  );
   const [applicants] = await db.query(
-    'SELECT applications.id, applications.applicant_name, applications.applicant_email, applications.cv_path, jobs.title AS job_title FROM applications INNER JOIN jobs ON applications.job_id = jobs.id ORDER BY applications.id DESC'
+    'SELECT applications.id, applications.applicant_name, applications.applicant_email, applications.cv_path, jobs.title AS job_title FROM applications INNER JOIN jobs ON applications.job_id = jobs.id WHERE LOWER(jobs.company) = LOWER(?) ORDER BY applications.id DESC',
+    [company]
   );
   res.json({ jobs: jobs, applicants: applicants });
 });
