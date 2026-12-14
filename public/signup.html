@@ -16,7 +16,7 @@
       <a class="nav-link" href="index.html#jobs">Find a job</a>
       <a class="nav-link" href="index.html#companies">Companies</a>
       <a class="nav-link" href="contact.html">Contact Us</a>
-      <a class="nav-link" href="index.html#profile">profile</a>
+      <a class="nav-link" href="profile.html">profile</a>
     </nav>
     <div class="top-actions">
       <a class="employer-button" href="recruiter.html">For Recruiters <span aria-hidden="true">↗</span></a>
@@ -30,7 +30,7 @@
       <h1>Join <em>JobPortal</em></h1>
       <p class="auth-sub">Create a free account as a job seeker or recruiter.</p>
 
-      <form class="auth-form" onsubmit="event.preventDefault(); alert('Account created! Please sign in.'); window.location.href='login.html';">
+      <form class="auth-form" id="signup-form">
         <label for="signup-name">Full Name</label>
         <input type="text" id="signup-name" placeholder="Enter your full name" required>
 
@@ -63,5 +63,7 @@
       <div class="footer-copyright">© 2026 JobPortal</div>
     </div>
   </footer>
+
+  <script src="auth.js"></script>
 </body>
 </html>

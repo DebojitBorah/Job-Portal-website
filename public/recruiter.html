@@ -16,7 +16,7 @@
       <a class="nav-link" href="index.html#jobs">Find a job</a>
       <a class="nav-link" href="index.html#companies">Companies</a>
       <a class="nav-link" href="contact.html">Contact Us</a>
-      <a class="nav-link" href="index.html#profile">profile</a>
+      <a class="nav-link" href="recruiter-profile.html">profile</a>
     </nav>
     <div class="top-actions">
       <a class="employer-button" href="recruiter.html">For Recruiters <span aria-hidden="true">↗</span></a>
@@ -30,7 +30,7 @@
       <h1>Post a new <em>opportunity.</em></h1>
       <p class="auth-sub">Reach students and fresh graduates looking for full-time, part-time, and internship roles.</p>
 
-      <form class="auth-form" onsubmit="event.preventDefault(); alert('Job posted successfully!'); this.reset();">
+      <form class="auth-form" id="recruiter-job-form">
         <div class="form-row">
           <div>
             <label for="job-title">Job Title</label>
@@ -78,5 +78,7 @@
       <div class="footer-copyright">© 2026 JobPortal</div>
     </div>
   </footer>
+
+  <script src="auth.js"></script>
 </body>
 </html>
