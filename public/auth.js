@@ -190,42 +190,136 @@ if (loginForm) {
   });
 }
 
-// 6. Populate Student Profile Page (profile.html)
-async function loadStudentProfile() {
+// 6. Populate Student Profile Page (profile.html) with Real User Details + Edit Profile + CV Upload
+function loadStudentProfile() {
   if (currentPage !== 'profile.html' || !currentUser) return;
 
-  const initials = currentUser.full_name.slice(0, 2).toUpperCase();
-  document.querySelector('.profile-avatar-lg').textContent = initials;
-  document.querySelector('.profile-name').textContent = currentUser.full_name;
-  document.querySelector('.profile-sub').textContent = 'Student Account • ' + currentUser.email;
+  const storageKey = 'studentProfile_' + currentUser.id;
+  const profileData = JSON.parse(localStorage.getItem(storageKey)) || {
+    course: '',
+    phone: '',
+    role: '',
+    github: '',
+    resumeName: '',
+    resumeUrl: ''
+  };
 
-  const infoValues = document.querySelectorAll('.info-value');
-  if (infoValues.length > 0) {
-    infoValues[0].textContent = currentUser.email;
+  function getInitials(fullName) {
+    const parts = fullName.trim().split(/\s+/);
+    let initials = '';
+    for (let i = 0; i < parts.length && i < 2; i++) {
+      if (parts[i].length > 0) {
+        initials += parts[i][0].toUpperCase();
+      }
+    }
+    return initials || 'ST';
   }
 
-  const activityList = document.getElementById('student-activity-list');
-  const response = await fetch('/api/my-applications?email=' + encodeURIComponent(currentUser.email));
-  const applications = await response.json();
+  function renderStudentProfile() {
+    document.getElementById('profile-avatar').textContent = getInitials(currentUser.full_name);
+    document.getElementById('display-name').textContent = currentUser.full_name;
+    document.getElementById('display-course').textContent = profileData.course || 'Student Account';
+    document.getElementById('display-email').textContent = currentUser.email;
+    document.getElementById('display-phone').textContent = profileData.phone || 'Not added yet';
+    document.getElementById('display-role').textContent = profileData.role || 'Not added yet';
+    document.getElementById('display-github').textContent = profileData.github || 'Not added yet';
 
-  activityList.innerHTML = '';
-  if (applications.length === 0) {
-    activityList.innerHTML = '<p class="profile-bio">No applications submitted yet. Browse open roles to apply!</p>';
-    return;
+    const resumeLink = document.getElementById('resume-filename');
+    if (profileData.resumeName) {
+      resumeLink.textContent = profileData.resumeName;
+      resumeLink.href = profileData.resumeUrl || '#';
+    } else {
+      resumeLink.textContent = 'No CV uploaded yet';
+      resumeLink.removeAttribute('href');
+    }
   }
 
-  for (let i = 0; i < applications.length; i++) {
-    const appItem = applications[i];
-    const item = document.createElement('div');
-    item.className = 'activity-item';
-    item.innerHTML =
-      '<div>' +
-        '<h3 class="activity-title">' + appItem.title + '</h3>' +
-        '<p class="activity-meta">' + appItem.company + ' • ' + appItem.location + ' • ' + appItem.salary + '</p>' +
-      '</div>' +
-      '<span class="status-badge status-applied">Applied</span>';
-    activityList.appendChild(item);
+  renderStudentProfile();
+
+  // Edit Profile Modal
+  const editModal = document.getElementById('edit-profile-modal');
+  const editBtn = document.getElementById('edit-student-btn');
+  const closeEditBtn = document.getElementById('close-edit-modal');
+  const cancelEditBtn = document.getElementById('cancel-edit-btn');
+  const editForm = document.getElementById('edit-profile-form');
+
+  editBtn.addEventListener('click', function () {
+    document.getElementById('input-name').value = currentUser.full_name;
+    document.getElementById('input-course').value = profileData.course;
+    document.getElementById('input-email').value = currentUser.email;
+    document.getElementById('input-phone').value = profileData.phone;
+    document.getElementById('input-role').value = profileData.role;
+    document.getElementById('input-github').value = profileData.github;
+    editModal.hidden = false;
+  });
+
+  function closeEditModal() {
+    editModal.hidden = true;
   }
+
+  closeEditBtn.addEventListener('click', closeEditModal);
+  cancelEditBtn.addEventListener('click', closeEditModal);
+  editModal.addEventListener('click', function (event) {
+    if (event.target === editModal) closeEditModal();
+  });
+
+  editForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    const updatedName = document.getElementById('input-name').value.trim();
+    profileData.course = document.getElementById('input-course').value.trim();
+    profileData.phone = document.getElementById('input-phone').value.trim();
+    profileData.role = document.getElementById('input-role').value.trim();
+    profileData.github = document.getElementById('input-github').value.trim();
+
+    await fetch('/api/users/' + currentUser.id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ full_name: updatedName })
+    });
+
+    currentUser.full_name = updatedName;
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    localStorage.setItem(storageKey, JSON.stringify(profileData));
+
+    renderStudentProfile();
+    closeEditModal();
+  });
+
+  // Upload CV Handler
+  const resumeUpload = document.getElementById('resume-upload');
+  resumeUpload.addEventListener('change', async function (event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.type !== 'application/pdf') {
+      alert('Please select a PDF file.');
+      return;
+    }
+
+    const label = document.getElementById('upload-cv-label');
+    label.textContent = 'Uploading...';
+
+    const formData = new FormData();
+    formData.append('cv', file);
+
+    const response = await fetch('/api/upload-cv', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      profileData.resumeName = file.name;
+      profileData.resumeUrl = data.cvPath;
+      localStorage.setItem(storageKey, JSON.stringify(profileData));
+      renderStudentProfile();
+    } else {
+      alert('Failed to upload CV.');
+    }
+
+    label.textContent = 'Upload CV';
+  });
 }
 
 // 7. Populate Recruiter Profile Page + Working Edit Company Button (recruiter-profile.html)

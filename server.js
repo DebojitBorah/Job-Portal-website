@@ -73,11 +73,15 @@ app.post('/api/jobs', async function (req, res) {
   const title = req.body.title;
   const company = req.body.company;
   const location = req.body.location;
-  const salary = req.body.salary;
+  const rawSalary = req.body.salary;
   const category = req.body.category;
   const description = req.body.description;
 
-  const numericPay = parseInt(String(salary).replace(/[^0-9]/g, ''), 10) || 0;
+  const numericPay = parseInt(String(rawSalary).replace(/[^0-9]/g, ''), 10) || 0;
+  const formattedSalary = numericPay > 0
+    ? '₹' + numericPay.toLocaleString('en-IN') + '/month'
+    : rawSalary;
+
   const defaultReqs = JSON.stringify([
     'Currently enrolled student or recent graduate',
     'Relevant coursework or project experience'
@@ -85,7 +89,7 @@ app.post('/api/jobs', async function (req, res) {
 
   const [result] = await db.query(
     'INSERT INTO jobs (title, company, location, salary, salary_value, category, description, requirements) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-    [title, company, location, salary, numericPay, category, description, defaultReqs]
+    [title, company, location, formattedSalary, numericPay, category, description, defaultReqs]
   );
 
   res.status(201).json({ message: 'Job published', jobId: result.insertId });
@@ -187,6 +191,17 @@ app.get('/api/recruiter-dashboard', async function (req, res) {
     [company]
   );
   res.json({ jobs: jobs, applicants: applicants });
+});
+
+// Standalone CV upload for Student Profile page
+app.post('/api/upload-cv', upload.single('cv'), function (req, res) {
+  if (!req.file) {
+    return res.status(400).json({ error: 'PDF file is required' });
+  }
+  res.json({
+    message: 'CV uploaded!',
+    cvPath: '/uploads/' + req.file.filename
+  });
 });
 
 app.listen(PORT, function () {

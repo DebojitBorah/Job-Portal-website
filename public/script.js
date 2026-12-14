@@ -160,7 +160,7 @@ function RenderJobListings() {
         //creating the jobcard content
         card.innerHTML =
             '<div class="job-left">' +
-            '<div class="company-avatar avatar-' + job.id + '">' + job.initial + '</div>' +
+            '<div class="company-avatar">' + job.initial + '</div>' +
             '<div class="job-info">' +
             '<h3 class="job-role">' + job.title + '</h3>' +
             '<p class="job-company">' + job.company + '</p>' +
@@ -241,7 +241,7 @@ function openJobModal(job) {
     // filling the company avatar, company name, and job title
     const modalAvatar = document.getElementById("modal-avatar");
     modalAvatar.textContent = job.initial;
-    modalAvatar.className = "company-avatar avatar-" + job.id;
+    modalAvatar.className = "company-avatar";
 
     document.getElementById("modal-company").textContent = job.company;
     document.getElementById("modal-title").textContent = job.title;

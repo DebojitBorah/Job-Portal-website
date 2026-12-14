@@ -28,10 +28,10 @@
     <!-- Top Profile Header Card -->
     <section class="profile-card profile-header-card">
       <div class="profile-identity">
-        <div class="profile-avatar-lg" id="profile-avatar">AK</div>
+        <div class="profile-avatar-lg" id="profile-avatar">—</div>
         <div>
-          <h1 class="profile-name" id="display-name">Ankit Kumar</h1>
-          <p class="profile-sub" id="display-course">B.Tech CS&IT (5th Sem)</p>
+          <h1 class="profile-name" id="display-name">Loading...</h1>
+          <p class="profile-sub" id="display-course">Student Account</p>
         </div>
       </div>
       <div class="profile-header-actions">
@@ -45,24 +45,24 @@
       <div class="info-rows">
         <div class="info-row">
           <span class="info-label">Email</span>
-          <span class="info-value" id="display-email">ankit@example.com</span>
+          <span class="info-value" id="display-email">—</span>
         </div>
         <div class="info-row">
           <span class="info-label">Phone</span>
-          <span class="info-value" id="display-phone">+91 98765 43210</span>
+          <span class="info-value" id="display-phone">—</span>
         </div>
         <div class="info-row">
           <span class="info-label">Preferred Role</span>
-          <span class="info-value" id="display-role">Internship / Part-time</span>
+          <span class="info-value" id="display-role">—</span>
         </div>
         <div class="info-row">
           <span class="info-label">GitHub</span>
-          <span class="info-value" id="display-github">github.com/ankit-dev</span>
+          <span class="info-value" id="display-github">—</span>
         </div>
       </div>
 
       <div class="resume-box">
-        <a id="resume-filename" class="resume-name" href="#" target="_blank">Ankit_Resume_2026.pdf</a>
+        <a id="resume-filename" class="resume-name" href="#" target="_blank">No CV uploaded yet</a>
         <div style="display: flex; gap: 8px; align-items: center;">
           <label for="resume-upload" class="btn-outline-sm" id="upload-cv-label">Upload CV</label>
           <input type="file" id="resume-upload" accept=".pdf" hidden>
@@ -85,27 +85,27 @@
 
         <div class="form-group">
           <label for="input-course">Degree / Semester</label>
-          <input type="text" id="input-course" placeholder="e.g. B.Sc IT (5th Sem)" required>
+          <input type="text" id="input-course" placeholder="e.g. B.Sc CS & IT (5th Sem)">
         </div>
 
         <div class="form-group">
           <label for="input-email">Email</label>
-          <input type="email" id="input-email" required>
+          <input type="email" id="input-email" readonly>
         </div>
 
         <div class="form-group">
           <label for="input-phone">Phone</label>
-          <input type="text" id="input-phone" required>
+          <input type="text" id="input-phone" placeholder="e.g. +91 98765 43210">
         </div>
 
         <div class="form-group">
           <label for="input-role">Preferred Role</label>
-          <input type="text" id="input-role" required>
+          <input type="text" id="input-role" placeholder="e.g. Internship / Part-time">
         </div>
 
         <div class="form-group">
           <label for="input-github">GitHub</label>
-          <input type="text" id="input-github">
+          <input type="text" id="input-github" placeholder="e.g. github.com/username">
         </div>
 
         <div class="modal-form-actions">
@@ -128,125 +128,5 @@
   </footer>
 
   <script src="auth.js"></script>
-  <script>
-    const defaultProfile = {
-      name: "Ankit Kumar",
-      course: "B.Tech CS&IT (5th Sem)",
-      email: "ankit@example.com",
-      phone: "+91 98765 43210",
-      role: "Internship / Part-time",
-      github: "github.com/ankit-dev",
-      resumeName: "Ankit_Resume_2026.pdf",
-      resumeUrl: "#"
-    };
-
-    let profileData = JSON.parse(localStorage.getItem("studentProfile")) || defaultProfile;
-
-    function getInitials(fullName) {
-      return fullName
-        .trim()
-        .split(/\s+/)
-        .map(part => part[0]?.toUpperCase() || "")
-        .slice(0, 2)
-        .join("") || "JP";
-    }
-
-    function renderProfile() {
-      document.getElementById("profile-avatar").textContent = getInitials(profileData.name);
-      document.getElementById("display-name").textContent = profileData.name;
-      document.getElementById("display-course").textContent = profileData.course;
-      document.getElementById("display-email").textContent = profileData.email;
-      document.getElementById("display-phone").textContent = profileData.phone;
-      document.getElementById("display-role").textContent = profileData.role;
-      document.getElementById("display-github").textContent = profileData.github;
-
-      const resumeLink = document.getElementById("resume-filename");
-      resumeLink.textContent = profileData.resumeName;
-      resumeLink.href = profileData.resumeUrl || "#";
-    }
-
-    // Modal controls
-    const editModal = document.getElementById("edit-profile-modal");
-    const editBtn = document.getElementById("edit-student-btn");
-    const closeEditBtn = document.getElementById("close-edit-modal");
-    const cancelEditBtn = document.getElementById("cancel-edit-btn");
-    const editForm = document.getElementById("edit-profile-form");
-
-    editBtn.addEventListener("click", () => {
-      document.getElementById("input-name").value = profileData.name;
-      document.getElementById("input-course").value = profileData.course;
-      document.getElementById("input-email").value = profileData.email;
-      document.getElementById("input-phone").value = profileData.phone;
-      document.getElementById("input-role").value = profileData.role;
-      document.getElementById("input-github").value = profileData.github;
-      editModal.hidden = false;
-    });
-
-    function closeEditModal() {
-      editModal.hidden = true;
-    }
-
-    closeEditBtn.addEventListener("click", closeEditModal);
-    cancelEditBtn.addEventListener("click", closeEditModal);
-    editModal.addEventListener("click", (e) => {
-      if (e.target === editModal) closeEditModal();
-    });
-
-    editForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      profileData.name = document.getElementById("input-name").value.trim();
-      profileData.course = document.getElementById("input-course").value.trim();
-      profileData.email = document.getElementById("input-email").value.trim();
-      profileData.phone = document.getElementById("input-phone").value.trim();
-      profileData.role = document.getElementById("input-role").value.trim();
-      profileData.github = document.getElementById("input-github").value.trim();
-
-      localStorage.setItem("studentProfile", JSON.stringify(profileData));
-      renderProfile();
-      closeEditModal();
-    });
-
-    // Upload CV handler
-    document.getElementById("resume-upload").addEventListener("change", async function (e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      if (file.type !== "application/pdf") {
-        alert("Please select a PDF file.");
-        return;
-      }
-
-      const label = document.getElementById("upload-cv-label");
-      label.textContent = "Uploading...";
-
-      const formData = new FormData();
-      formData.append("cv", file);
-
-      try {
-        const res = await fetch("/api/upload-cv", {
-          method: "POST",
-          body: formData
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          profileData.resumeName = file.name;
-          profileData.resumeUrl = data.cvPath;
-        } else {
-          profileData.resumeName = file.name;
-          profileData.resumeUrl = URL.createObjectURL(file);
-        }
-      } catch (err) {
-        profileData.resumeName = file.name;
-        profileData.resumeUrl = URL.createObjectURL(file);
-      }
-
-      localStorage.setItem("studentProfile", JSON.stringify(profileData));
-      renderProfile();
-      label.textContent = "Upload CV";
-    });
-
-    renderProfile();
-  </script>
 </body>
 </html>
