@@ -50,3 +50,13 @@ app.get('/api/jobs', async function (req, res) {
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${3000}`);
 });
+
+app.post('/api/upload-cv', upload.single('cv'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'PDF file is required' });
+  }
+  res.json({
+    message: 'CV uploaded!',
+    cvPath: '/uploads/' + req.file.filename
+  });
+});

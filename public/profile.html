@@ -28,10 +28,10 @@
     <!-- Top Profile Header Card -->
     <section class="profile-card profile-header-card">
       <div class="profile-identity">
-        <div class="profile-avatar-lg">AK</div>
+        <div class="profile-avatar-lg" id="profile-avatar">AK</div>
         <div>
-          <h1 class="profile-name">Ankit Kumar</h1>
-          <p class="profile-sub">B.Tech CS&IT (5th Sem) • Guwahati, Assam</p>
+          <h1 class="profile-name" id="display-name">Ankit Kumar</h1>
+          <p class="profile-sub" id="display-course">B.Tech CS&IT (5th Sem)</p>
         </div>
       </div>
       <div class="profile-header-actions">
@@ -39,79 +39,82 @@
       </div>
     </section>
 
-    <!-- Main 2-Column Grid -->
-    <div class="profile-grid">
-      <!-- Left Column -->
-      <div class="profile-col-left">
-        <!-- About & Skills -->
-        <section class="profile-card">
-          <h2 class="profile-section-title">About & Skills</h2>
-          <p class="profile-bio">
-            5th-semester Computer Science & IT student passionate about full-stack web development and database systems. Looking for flexible part-time roles or summer internships.
-          </p>
-          <div class="skill-pills">
-            <span class="skill-pill">HTML5 & CSS3</span>
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">SQL & DBMS</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">Git & GitHub</span>
-          </div>
-        </section>
-
-        <!-- My Applications & Saved Roles -->
-        <section class="profile-card">
-          <h2 class="profile-section-title">My Applications & Saved Roles</h2>
-          <div id="student-activity-list" class="activity-list">
-            <div class="activity-item">
-              <div>
-                <h3 class="activity-title">Software Engineer</h3>
-                <p class="activity-meta">TechHub • Mumbai • ₹70,000/month</p>
-              </div>
-              <span class="status-badge status-applied">Applied</span>
-            </div>
-            <div class="activity-item">
-              <div>
-                <h3 class="activity-title">Frontend Web Intern</h3>
-                <p class="activity-meta">PixelCraft • Remote • ₹18,000/month</p>
-              </div>
-              <span class="status-badge status-saved">Saved</span>
-            </div>
-          </div>
-        </section>
+    <!-- Contact & Resume Card -->
+    <section class="profile-card">
+      <h2 class="profile-section-title">Contact & Resume</h2>
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value" id="display-email">ankit@example.com</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Phone</span>
+          <span class="info-value" id="display-phone">+91 98765 43210</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Preferred Role</span>
+          <span class="info-value" id="display-role">Internship / Part-time</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">GitHub</span>
+          <span class="info-value" id="display-github">github.com/ankit-dev</span>
+        </div>
       </div>
 
-      <!-- Right Column: Contact & Resume -->
-      <aside class="profile-col-right">
-        <section class="profile-card">
-          <h2 class="profile-section-title">Contact & Resume</h2>
-          <div class="info-rows">
-            <div class="info-row">
-              <span class="info-label">Email</span>
-              <span class="info-value">ankit@example.com</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Phone</span>
-              <span class="info-value">+91 98765 43210</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Preferred Role</span>
-              <span class="info-value">Internship / Part-time</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">GitHub</span>
-              <span class="info-value">github.com/ankit-dev</span>
-            </div>
-          </div>
-
-          <div class="resume-box">
-            <span id="resume-filename" class="resume-name">Ankit_Resume_2026.pdf</span>
-            <label for="resume-upload" class="btn-outline-sm">Update</label>
-            <input type="file" id="resume-upload" accept=".pdf" hidden>
-          </div>
-        </section>
-      </aside>
-    </div>
+      <div class="resume-box">
+        <a id="resume-filename" class="resume-name" href="#" target="_blank">Ankit_Resume_2026.pdf</a>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <label for="resume-upload" class="btn-outline-sm" id="upload-cv-label">Upload CV</label>
+          <input type="file" id="resume-upload" accept=".pdf" hidden>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <button type="button" id="close-edit-modal" class="modal-close">×</button>
+      <h2 class="profile-section-title" style="margin-bottom: 18px;">Edit Profile</h2>
+
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="input-course">Degree / Semester</label>
+          <input type="text" id="input-course" placeholder="e.g. B.Sc IT (5th Sem)" required>
+        </div>
+
+        <div class="form-group">
+          <label for="input-email">Email</label>
+          <input type="email" id="input-email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="input-phone">Phone</label>
+          <input type="text" id="input-phone" required>
+        </div>
+
+        <div class="form-group">
+          <label for="input-role">Preferred Role</label>
+          <input type="text" id="input-role" required>
+        </div>
+
+        <div class="form-group">
+          <label for="input-github">GitHub</label>
+          <input type="text" id="input-github">
+        </div>
+
+        <div class="modal-form-actions">
+          <button type="button" id="cancel-edit-btn" class="modal-secondary-btn">Cancel</button>
+          <button type="submit" class="modal-primary-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-content">
@@ -125,12 +128,124 @@
   </footer>
 
   <script>
-    // Update displayed PDF filename when user picks a new resume
-    document.getElementById('resume-upload').addEventListener('change', function (e) {
-      if (e.target.files.length > 0) {
-        document.getElementById('resume-filename').textContent = e.target.files[0].name;
-      }
+    const defaultProfile = {
+      name: "Ankit Kumar",
+      course: "B.Tech CS&IT (5th Sem)",
+      email: "ankit@example.com",
+      phone: "+91 98765 43210",
+      role: "Internship / Part-time",
+      github: "github.com/ankit-dev",
+      resumeName: "Ankit_Resume_2026.pdf",
+      resumeUrl: "#"
+    };
+
+    let profileData = JSON.parse(localStorage.getItem("studentProfile")) || defaultProfile;
+
+    function getInitials(fullName) {
+      return fullName
+        .trim()
+        .split(/\s+/)
+        .map(part => part[0]?.toUpperCase() || "")
+        .slice(0, 2)
+        .join("") || "JP";
+    }
+
+    function renderProfile() {
+      document.getElementById("profile-avatar").textContent = getInitials(profileData.name);
+      document.getElementById("display-name").textContent = profileData.name;
+      document.getElementById("display-course").textContent = profileData.course;
+      document.getElementById("display-email").textContent = profileData.email;
+      document.getElementById("display-phone").textContent = profileData.phone;
+      document.getElementById("display-role").textContent = profileData.role;
+      document.getElementById("display-github").textContent = profileData.github;
+
+      const resumeLink = document.getElementById("resume-filename");
+      resumeLink.textContent = profileData.resumeName;
+      resumeLink.href = profileData.resumeUrl || "#";
+    }
+
+    // Modal controls
+    const editModal = document.getElementById("edit-profile-modal");
+    const editBtn = document.getElementById("edit-student-btn");
+    const closeEditBtn = document.getElementById("close-edit-modal");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const editForm = document.getElementById("edit-profile-form");
+
+    editBtn.addEventListener("click", () => {
+      document.getElementById("input-name").value = profileData.name;
+      document.getElementById("input-course").value = profileData.course;
+      document.getElementById("input-email").value = profileData.email;
+      document.getElementById("input-phone").value = profileData.phone;
+      document.getElementById("input-role").value = profileData.role;
+      document.getElementById("input-github").value = profileData.github;
+      editModal.hidden = false;
     });
+
+    function closeEditModal() {
+      editModal.hidden = true;
+    }
+
+    closeEditBtn.addEventListener("click", closeEditModal);
+    cancelEditBtn.addEventListener("click", closeEditModal);
+    editModal.addEventListener("click", (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    editForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      profileData.name = document.getElementById("input-name").value.trim();
+      profileData.course = document.getElementById("input-course").value.trim();
+      profileData.email = document.getElementById("input-email").value.trim();
+      profileData.phone = document.getElementById("input-phone").value.trim();
+      profileData.role = document.getElementById("input-role").value.trim();
+      profileData.github = document.getElementById("input-github").value.trim();
+
+      localStorage.setItem("studentProfile", JSON.stringify(profileData));
+      renderProfile();
+      closeEditModal();
+    });
+
+    // Upload CV handler
+    document.getElementById("resume-upload").addEventListener("change", async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.type !== "application/pdf") {
+        alert("Please select a PDF file.");
+        return;
+      }
+
+      const label = document.getElementById("upload-cv-label");
+      label.textContent = "Uploading...";
+
+      const formData = new FormData();
+      formData.append("cv", file);
+
+      try {
+        const res = await fetch("/api/upload-cv", {
+          method: "POST",
+          body: formData
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          profileData.resumeName = file.name;
+          profileData.resumeUrl = data.cvPath;
+        } else {
+          profileData.resumeName = file.name;
+          profileData.resumeUrl = URL.createObjectURL(file);
+        }
+      } catch (err) {
+        profileData.resumeName = file.name;
+        profileData.resumeUrl = URL.createObjectURL(file);
+      }
+
+      localStorage.setItem("studentProfile", JSON.stringify(profileData));
+      renderProfile();
+      label.textContent = "Upload CV";
+    });
+
+    renderProfile();
   </script>
 </body>
 </html>
