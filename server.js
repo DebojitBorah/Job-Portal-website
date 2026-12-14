@@ -45,6 +45,7 @@ testDB();
 
 // GET all jobs
 app.get('/api/jobs', async function (req, res) {
+
   const [rows] = await db.query('SELECT * FROM jobs ORDER BY id DESC');
   const formattedJobs = rows.map(function (job) {
     return {
@@ -190,4 +191,5 @@ app.get('/api/recruiter-dashboard', async function (req, res) {
 
 app.listen(PORT, function () {
   console.log('Server running at http://localhost:' + PORT);
+
 });
