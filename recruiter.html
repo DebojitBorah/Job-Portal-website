@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Recruiters | JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">Jp</span>
+      <span>JobPortal</span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html#jobs">Find a job</a>
+      <a class="nav-link" href="index.html#companies">Companies</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-link" href="index.html#profile">profile</a>
+    </nav>
+    <div class="top-actions">
+      <a class="employer-button" href="recruiter.html">For Recruiters <span aria-hidden="true">↗</span></a>
+      <a class="account-button" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-card auth-card-wide">
+      <span class="auth-eyebrow"><span class="badge-dot"></span> FOR RECRUITERS</span>
+      <h1>Post a new <em>opportunity.</em></h1>
+      <p class="auth-sub">Reach students and fresh graduates looking for full-time, part-time, and internship roles.</p>
+
+      <form class="auth-form" onsubmit="event.preventDefault(); alert('Job posted successfully!'); this.reset();">
+        <div class="form-row">
+          <div>
+            <label for="job-title">Job Title</label>
+            <input type="text" id="job-title" placeholder="e.g. Software Engineer" required>
+          </div>
+          <div>
+            <label for="company-name">Company Name</label>
+            <input type="text" id="company-name" placeholder="e.g. TechHub" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="job-location">Location</label>
+            <input type="text" id="job-location" placeholder="e.g. Mumbai or Remote" required>
+          </div>
+          <div>
+            <label for="job-pay">Monthly Pay</label>
+            <input type="text" id="job-pay" placeholder="e.g. ₹70,000/month" required>
+          </div>
+        </div>
+
+        <label for="job-category">Category</label>
+        <select id="job-category" required>
+          <option value="Fulltime">Fulltime</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Internship">Internship</option>
+        </select>
+
+        <label for="job-desc">Job Description</label>
+        <textarea id="job-desc" rows="4" placeholder="Describe responsibilities and required skills..." required></textarea>
+
+        <button type="submit" class="auth-btn">Publish job ↗</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-mark" aria-hidden="true">Jp</span>
+        <span class="footer-brand-name">JobPortal</span>
+      </div>
+      <div class="footer-tagline">Built for the work you want, and the life you have.</div>
+      <div class="footer-copyright">© 2026 JobPortal</div>
+    </div>
+  </footer>
+</body>
+</html>

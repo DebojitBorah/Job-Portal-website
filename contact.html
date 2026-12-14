@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOBPORTAL | Find work that fits</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">Jp</span>
+      <span>JobPortal</span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link active" href="index.html#jobs">Find a job</a>
+      <a class="nav-link" href="index.html#companies">Companies</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-link" href="index.html#profile">profile</a>
+    </nav>
+    <div class="top-actions">
+      <a class="employer-button" id="post-job-button" href="recruiter.html">For Recruiters <span aria-hidden="true">↗</span></a>
+      <a class="account-button" id="account-button" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <!--contact-->
+
+  <section class="contact obj-width sec-space extra-space">
+    <div class="contact-img">
+      <h2>Get in touch</h2>
+      <p>Most viewed and all-time top-selling services</p>
+      <img src="contact-team.webp" alt="Contact illustration">
+    </div>
+
+    <form action="https://api.web3forms.com/submit" method="POST">
+
+        <input type="hidden" name="access_key" value="f2c76d37-d4b5-4a78-8dd1-4d389072c0c6">
+        
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+        
+        <label for="message">Message:</label>
+        <textarea name="message" id="message" rows="5" required></textarea>
+        
+        <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      
+      <!-- Left: Brand -->
+      <div class="footer-brand">
+        <span class="footer-brand-mark" aria-hidden="true">Jp</span>
+        <span class="footer-brand-name">JobPortal</span>
+      </div>
+
+      <!-- Center: Tagline -->
+      <div class="footer-tagline">
+        Built for the work you want, and the life you have.
+      </div>
+
+      <!-- Right: Copyright -->
+      <div class="footer-copyright">
+        © 2026 JobPortal
+      </div>
+
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
