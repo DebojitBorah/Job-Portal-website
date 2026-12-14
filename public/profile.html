@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">Jp</span>
+      <span>JobPortal</span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html#jobs">Find a job</a>
+      <a class="nav-link" href="index.html#companies">Companies</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-link active" href="profile.html">profile</a>
+    </nav>
+    <div class="top-actions">
+      <a class="employer-button" href="recruiter.html">For Recruiters <span aria-hidden="true">↗</span></a>
+      <a class="account-button" href="login.html">Sign out</a>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <!-- Top Profile Header Card -->
+    <section class="profile-card profile-header-card">
+      <div class="profile-identity">
+        <div class="profile-avatar-lg">AK</div>
+        <div>
+          <h1 class="profile-name">Ankit Kumar</h1>
+          <p class="profile-sub">B.Tech CS&IT (5th Sem) • Guwahati, Assam</p>
+        </div>
+      </div>
+      <div class="profile-header-actions">
+        <button type="button" class="btn-solid" id="edit-student-btn">Edit profile</button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Grid -->
+    <div class="profile-grid">
+      <!-- Left Column -->
+      <div class="profile-col-left">
+        <!-- About & Skills -->
+        <section class="profile-card">
+          <h2 class="profile-section-title">About & Skills</h2>
+          <p class="profile-bio">
+            5th-semester Computer Science & IT student passionate about full-stack web development and database systems. Looking for flexible part-time roles or summer internships.
+          </p>
+          <div class="skill-pills">
+            <span class="skill-pill">HTML5 & CSS3</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">SQL & DBMS</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Git & GitHub</span>
+          </div>
+        </section>
+
+        <!-- My Applications & Saved Roles -->
+        <section class="profile-card">
+          <h2 class="profile-section-title">My Applications & Saved Roles</h2>
+          <div id="student-activity-list" class="activity-list">
+            <div class="activity-item">
+              <div>
+                <h3 class="activity-title">Software Engineer</h3>
+                <p class="activity-meta">TechHub • Mumbai • ₹70,000/month</p>
+              </div>
+              <span class="status-badge status-applied">Applied</span>
+            </div>
+            <div class="activity-item">
+              <div>
+                <h3 class="activity-title">Frontend Web Intern</h3>
+                <p class="activity-meta">PixelCraft • Remote • ₹18,000/month</p>
+              </div>
+              <span class="status-badge status-saved">Saved</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Contact & Resume -->
+      <aside class="profile-col-right">
+        <section class="profile-card">
+          <h2 class="profile-section-title">Contact & Resume</h2>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <span class="info-value">ankit@example.com</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Phone</span>
+              <span class="info-value">+91 98765 43210</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Preferred Role</span>
+              <span class="info-value">Internship / Part-time</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">GitHub</span>
+              <span class="info-value">github.com/ankit-dev</span>
+            </div>
+          </div>
+
+          <div class="resume-box">
+            <span id="resume-filename" class="resume-name">Ankit_Resume_2026.pdf</span>
+            <label for="resume-upload" class="btn-outline-sm">Update</label>
+            <input type="file" id="resume-upload" accept=".pdf" hidden>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-mark" aria-hidden="true">Jp</span>
+        <span class="footer-brand-name">JobPortal</span>
+      </div>
+      <div class="footer-tagline">Built for the work you want, and the life you have.</div>
+      <div class="footer-copyright">© 2026 JobPortal</div>
+    </div>
+  </footer>
+
+  <script>
+    // Update displayed PDF filename when user picks a new resume
+    document.getElementById('resume-upload').addEventListener('change', function (e) {
+      if (e.target.files.length > 0) {
+        document.getElementById('resume-filename').textContent = e.target.files[0].name;
+      }
+    });
+  </script>
+</body>
+</html>

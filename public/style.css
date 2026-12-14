@@ -1043,6 +1043,331 @@ a {
     font-size: 14px;
     color: var(--muted);
 }
+
+/* --- STUDENT & RECRUITER PROFILE PAGES --- */
+.profile-container {
+  max-width: 1180px;
+  margin: 44px auto 0;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 20px rgba(32, 40, 33, 0.03);
+}
+
+.profile-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--paper);
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.company-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #fce8e6;
+  color: #c94a4a;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 4px 0;
+}
+
+.profile-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.profile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--paper);
+  border: 1px solid var(--green);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-solid:hover {
+  background: var(--green-dark);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.btn-outline-sm {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-sm:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Metrics Row (Recruiter) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 28px;
+}
+
+.metric-number {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--green);
+}
+
+.metric-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* 2-Column Content Grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.profile-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-section-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.profile-bio {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 20px 0;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #f6f7f2;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Applications, Saved Roles & Applicants Lists */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #f6f7f2;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.activity-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 4px 0;
+}
+
+.activity-meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.status-badge {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.status-applied {
+  background: #e6ede8;
+  color: var(--green);
+}
+
+.status-saved {
+  background: #f4ebe3;
+  color: #8f5a38;
+}
+
+/* Right Sidebar Key-Value Rows */
+.info-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: var(--muted);
+}
+
+.info-value {
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Dashed Resume Box */
+.resume-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px dashed #b9c2b8;
+  border-radius: 12px;
+  background: #fafbf8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resume-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .profile-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .metrics-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-container {
+    padding: 0 20px;
+  }
+}
+
 /* --- FOOTER SECTION --- */
 .site-footer {
     border-top: 1px solid var(--line);

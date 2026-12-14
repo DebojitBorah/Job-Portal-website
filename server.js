@@ -12,8 +12,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 const db = mysql.createPool({
   host: 'localhost',
   user: 'root',
-  password: 'root',
-  database: 'jobportal'
+  password: '1234',
+  database: 'jobportal',
+  allowPublicKeyRetrieval: true
 });
 
 async function testDB() {
