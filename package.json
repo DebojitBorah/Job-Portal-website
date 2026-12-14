@@ -1,0 +1,19 @@
+{
+  "name": "job-portal-website",
+  "version": "1.0.0",
+  "description": "This is my project I build for my academic internship for my college in 5th semester.\r <br>\r Author - Debojit Borah.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.6"
+  }
+}
