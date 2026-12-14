@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Profile | JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">Jp</span>
+      <span>JobPortal</span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html#jobs">Find a job</a>
+      <a class="nav-link" href="index.html#companies">Companies</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-link active" href="recruiter-profile.html">profile</a>
+    </nav>
+    <div class="top-actions">
+      <a class="employer-button" href="recruiter.html">Post a Job <span aria-hidden="true">↗</span></a>
+      <a class="account-button" href="login.html">Sign out</a>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <!-- Top Company Header Card -->
+    <section class="profile-card profile-header-card">
+      <div class="profile-identity">
+        <div class="company-avatar-lg">TH</div>
+        <div>
+          <h1 class="profile-name">TechHub Pvt. Ltd.</h1>
+          <p class="profile-sub">Software & IT Services • Mumbai, India</p>
+        </div>
+      </div>
+      <div class="profile-header-actions">
+        <button type="button" class="btn-outline" id="edit-company-btn">Edit company</button>
+        <a href="recruiter.html" class="btn-solid">+ Post a job ↗</a>
+      </div>
+    </section>
+
+    <!-- 3-Column Metrics Row -->
+    <section class="metrics-grid">
+      <div class="profile-card metric-card">
+        <span class="metric-number">03</span>
+        <span class="metric-label">Active job openings</span>
+      </div>
+      <div class="profile-card metric-card">
+        <span class="metric-number">24</span>
+        <span class="metric-label">Total applicants</span>
+      </div>
+      <div class="profile-card metric-card">
+        <span class="metric-number">06</span>
+        <span class="metric-label">Shortlisted candidates</span>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Grid -->
+    <div class="profile-grid">
+      <!-- Left Column -->
+      <div class="profile-col-left">
+        <!-- Posted Job Openings -->
+        <section class="profile-card">
+          <h2 class="profile-section-title">Posted Job Openings</h2>
+          <div id="recruiter-jobs-list" class="activity-list">
+            <div class="activity-item">
+              <div>
+                <h3 class="activity-title">Software Engineer</h3>
+                <p class="activity-meta">Fulltime • ₹70,000/month • 14 applicants</p>
+              </div>
+              <span class="status-badge status-applied">Active</span>
+            </div>
+            <div class="activity-item">
+              <div>
+                <h3 class="activity-title">Frontend Web Intern</h3>
+                <p class="activity-meta">Internship • ₹18,000/month • 10 applicants</p>
+              </div>
+              <span class="status-badge status-applied">Active</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Applicants -->
+        <section class="profile-card">
+          <h2 class="profile-section-title">Recent Applicants</h2>
+          <div id="recent-applicants-list" class="activity-list">
+            <div class="activity-item">
+              <div>
+                <h3 class="activity-title">Ankit Kumar</h3>
+                <p class="activity-meta">Applied for Software Engineer • B.Tech CS&IT</p>
+              </div>
+              <a href="#" class="btn-outline-sm">View resume</a>
+            </div>
+            <div class="activity-item">
+              <div>
+                <h3 class="activity-title">Priya Sharma</h3>
+                <p class="activity-meta">Applied for Frontend Web Intern • BCA 3rd Year</p>
+              </div>
+              <a href="#" class="btn-outline-sm">View resume</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Company & Recruiter Info -->
+      <aside class="profile-col-right">
+        <section class="profile-card">
+          <h2 class="profile-section-title">Company & Recruiter Info</h2>
+          <p class="profile-bio">
+            We build modern cloud tools and love hiring flexible student interns and fresh graduates.
+          </p>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Recruiter</span>
+              <span class="info-value">Rohan Verma (HR Lead)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Work Email</span>
+              <span class="info-value">hiring@techhub.in</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Company Size</span>
+              <span class="info-value">50–200 employees</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Website</span>
+              <span class="info-value">techhub.in</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-mark" aria-hidden="true">Jp</span>
+        <span class="footer-brand-name">JobPortal</span>
+      </div>
+      <div class="footer-tagline">Built for the work you want, and the life you have.</div>
+      <div class="footer-copyright">© 2026 JobPortal</div>
+    </div>
+  </footer>
+</body>
+</html>
