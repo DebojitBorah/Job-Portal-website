@@ -45,7 +45,6 @@ testDB();
 
 // GET all jobs
 app.get('/api/jobs', async function (req, res) {
-
   const [rows] = await db.query('SELECT * FROM jobs ORDER BY id DESC');
   const formattedJobs = rows.map(function (job) {
     return {
@@ -169,7 +168,7 @@ app.put('/api/users/:id', async function (req, res) {
   res.json({ message: 'Profile updated' });
 });
 
-// GET student's applied jobs from MySQL
+// GET student's applied jobs from MySQL (detailed list for profile.html)
 app.get('/api/my-applications', async function (req, res) {
   const email = req.query.email;
   const [rows] = await db.query(
@@ -177,6 +176,17 @@ app.get('/api/my-applications', async function (req, res) {
     [email]
   );
   res.json(rows);
+});
+
+// GET job IDs applied to by logged-in user (for index.html job cards)
+app.get('/api/applications/my', async function (req, res) {
+  const email = req.query.email;
+  if (!email) return res.json([]);
+  const [rows] = await db.query(
+    'SELECT job_id FROM applications WHERE applicant_email = ?',
+    [email]
+  );
+  res.json(rows.map(function (r) { return r.job_id; }));
 });
 
 // GET recruiter dashboard data filtered ONLY by this recruiter's company name
@@ -206,5 +216,4 @@ app.post('/api/upload-cv', upload.single('cv'), function (req, res) {
 
 app.listen(PORT, function () {
   console.log('Server running at http://localhost:' + PORT);
-
 });
